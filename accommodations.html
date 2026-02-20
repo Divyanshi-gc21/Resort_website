@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Accommodations | Aurelia Resort</title>
+  <meta name="description" content="Explore luxury accommodations at Aurelia Resort and select your perfect sanctuary before booking." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F7F4EE',
+            cream: '#FAF8F2',
+            pearl: '#FFFFFF',
+            stone: '#E7E3DA',
+            gold: '#C6A75E',
+            sand: '#D6CFC4',
+            sage: '#DDE3DA',
+            charcoal: '#2B2B2B',
+            softgray: '#6E6A63'
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Inter', 'sans-serif']
+          },
+          letterSpacing: {
+            luxe: '0.08em'
+          },
+          boxShadow: {
+            soft: '0 16px 48px rgba(43,43,43,0.09)',
+            glow: '0 0 28px rgba(198,167,94,0.16)'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-ivory text-charcoal font-sans" id="accommodations-page">
+  <div id="loader" class="fixed inset-0 z-[100] grid place-items-center bg-cream">
+    <div class="text-center">
+      <p class="font-serif text-3xl tracking-[0.28em] uppercase text-gold">Aurelia</p>
+      <div class="mt-5 h-px w-28 bg-sand/70 overflow-hidden mx-auto">
+        <span class="block h-full w-1/2 bg-gold animate-pulse"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-transition" class="fixed inset-0 z-[95] pointer-events-none bg-gradient-to-b from-cream to-stone opacity-0"></div>
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] z-[90] bg-gold w-0"></div>
+  <div id="dust-layer" class="pointer-events-none fixed inset-0 z-[5]"></div>
+
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <nav class="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="font-serif text-2xl tracking-[0.2em] text-charcoal">AURELIA</a>
+      <button id="menu-toggle" class="md:hidden text-softgray" aria-label="Open Menu">Menu</button>
+      <ul id="menu" class="hidden md:flex items-center gap-8 text-sm tracking-luxe uppercase text-softgray">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link active-link" href="accommodations.html">Accommodations</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <a href="accommodations.html" class="hidden md:inline-flex items-center rounded-full border border-gold bg-gold/90 px-5 py-2 text-[11px] font-medium uppercase tracking-luxe text-pearl transition hover:bg-gold hover:shadow-glow">Book Now</a>
+    </nav>
+    <div id="mobile-menu" class="md:hidden hidden px-6 pb-5 bg-cream/90 backdrop-blur-xl border-b border-sand/60">
+      <a class="mobile-link block py-3 uppercase tracking-luxe text-softgray" href="index.html">Home</a>
+      <a class="mobile-link block py-3 uppercase tracking-luxe text-softgray" href="accommodations.html">Accommodations</a>
+      <a class="mobile-link block py-3 uppercase tracking-luxe text-softgray" href="about.html">About</a>
+      <a class="mobile-link block py-3 uppercase tracking-luxe text-softgray" href="contact.html">Contact</a>
+      <a class="mobile-link block py-3 uppercase tracking-luxe text-gold" href="accommodations.html">Book Now</a>
+    </div>
+  </header>
+
+  <main class="pt-24 pb-20">
+    <section class="relative h-[44vh] min-h-[320px] overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2200&q=80" alt="Luxury resort accommodation exterior" class="absolute inset-0 h-full w-full object-cover" />
+      <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,19,26,0.28)_0%,rgba(15,19,26,0.62)_100%)]"></div>
+      <div class="absolute inset-0 grid place-items-center px-6 text-center">
+        <div class="max-w-3xl reveal">
+          <p class="uppercase tracking-[0.22em] text-xs text-cream/90 mb-4">Luxury Accommodations</p>
+          <h1 class="font-serif text-5xl sm:text-6xl text-pearl mb-4">Find Your Perfect Retreat</h1>
+          <p class="text-cream/90">Each residence is crafted for privacy, comfort, and refined elegance.</p>
+        </div>
+      </div>
+    </section>
+
+        <section class="mx-auto max-w-7xl px-6 mt-12">
+      <div class="flex flex-wrap gap-3 justify-center reveal">
+        <button type="button" class="acc-tab rounded-full border border-gold bg-gold px-5 py-2 text-[11px] uppercase tracking-luxe text-pearl" data-category="all">All Accommodations</button>
+        <button type="button" class="acc-tab rounded-full border border-sand px-5 py-2 text-[11px] uppercase tracking-luxe text-charcoal" data-category="villas">Villas With Private Pool</button>
+        <button type="button" class="acc-tab rounded-full border border-sand px-5 py-2 text-[11px] uppercase tracking-luxe text-charcoal" data-category="ocean">Ocean View Suites</button>
+        <button type="button" class="acc-tab rounded-full border border-sand px-5 py-2 text-[11px] uppercase tracking-luxe text-charcoal" data-category="garden">Garden Residences</button>
+      </div>
+    </section>
+
+    <section id="category-villas" class="mx-auto max-w-7xl px-6 mt-14 filter-section" data-category="villas">
+      <div class="mb-8 reveal">
+        <p class="uppercase tracking-[0.22em] text-xs text-softgray mb-3">Villas With Private Pool</p>
+        <h2 class="font-serif text-4xl">Private Pool Villas</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
+        <article class="lux-card reveal group">
+          <figure class="mb-5 h-60 overflow-hidden rounded-xl"><img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1200&q=80" alt="One bedroom pool villa" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" /></figure>
+          <h3 class="font-serif text-2xl mb-2">One-Bedroom Pool Villa</h3>
+          <p class="text-softgray mb-4">An intimate sanctuary with private infinity pool and seamless indoor-outdoor luxury living.</p>
+          <div class="text-sm text-softgray space-y-1 mb-3"><p>Max Occupancy: 2 Adults</p><p>Size: 95 m2</p><p class="text-gold">From $1,380 / night</p></div>
+          <div class="flex flex-wrap gap-2 mb-5 text-[11px]"><span class="rounded-full border border-sand px-3 py-1">&#10003; Infinity Pool</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Sun Deck</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Butler Service</span></div>
+          <a href="booking.html?room=one-bedroom-pool-villa" class="inline-flex items-center rounded-full border border-gold px-6 py-2 text-xs uppercase tracking-luxe text-charcoal transition hover:bg-gold hover:text-pearl">Select & Book</a>
+        </article>
+        <article class="lux-card reveal group">
+          <figure class="mb-5 h-60 overflow-hidden rounded-xl"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80" alt="Two bedroom family villa" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" /></figure>
+          <h3 class="font-serif text-2xl mb-2">Two-Bedroom Family Villa</h3>
+          <p class="text-softgray mb-4">Spacious family-focused layout with generous living spaces, private pool, and tranquil garden edges.</p>
+          <div class="text-sm text-softgray space-y-1 mb-3"><p>Max Occupancy: 4 Adults</p><p>Size: 145 m2</p><p class="text-gold">From $1,980 / night</p></div>
+          <div class="flex flex-wrap gap-2 mb-5 text-[11px]"><span class="rounded-full border border-sand px-3 py-1">&#10003; Private Pool</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Outdoor Lounge</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Spacious Interior</span></div>
+          <a href="booking.html?room=two-bedroom-family-villa" class="inline-flex items-center rounded-full border border-gold px-6 py-2 text-xs uppercase tracking-luxe text-charcoal transition hover:bg-gold hover:text-pearl">Select & Book</a>
+        </article>
+        <article class="lux-card reveal group">
+          <figure class="mb-5 h-60 overflow-hidden rounded-xl"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80" alt="Cliffside infinity pool villa" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" /></figure>
+          <h3 class="font-serif text-2xl mb-2">Cliffside Infinity Pool Villa</h3>
+          <p class="text-softgray mb-4">Elevated cliff-top retreat designed for absolute privacy, horizon views, and dramatic sunset moments.</p>
+          <div class="text-sm text-softgray space-y-1 mb-3"><p>Max Occupancy: 2 Adults</p><p>Size: 120 m2</p><p class="text-gold">From $2,250 / night</p></div>
+          <div class="flex flex-wrap gap-2 mb-5 text-[11px]"><span class="rounded-full border border-sand px-3 py-1">&#10003; Infinity Edge Pool</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Butler Service</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Sunset Deck</span></div>
+          <a href="booking.html?room=cliffside-infinity-pool-villa" class="inline-flex items-center rounded-full border border-gold px-6 py-2 text-xs uppercase tracking-luxe text-charcoal transition hover:bg-gold hover:text-pearl">Select & Book</a>
+        </article>
+        <article class="lux-card reveal group">
+          <figure class="mb-5 h-60 overflow-hidden rounded-xl"><img src="https://images.unsplash.com/photo-1613553497126-a44624272024?auto=format&fit=crop&w=1200&q=80" alt="Lagoon pool retreat villa" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" /></figure>
+          <h3 class="font-serif text-2xl mb-2">Lagoon Pool Retreat Villa</h3>
+          <p class="text-softgray mb-4">A serene waterside villa with expansive pool terrace and signature open-air lounging zones.</p>
+          <div class="text-sm text-softgray space-y-1 mb-3"><p>Max Occupancy: 3 Adults</p><p>Size: 108 m2</p><p class="text-gold">From $1,690 / night</p></div>
+          <div class="flex flex-wrap gap-2 mb-5 text-[11px]"><span class="rounded-full border border-sand px-3 py-1">&#10003; Lagoon Pool</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Sun Lounge</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Butler Service</span></div>
+          <a href="booking.html?room=lagoon-pool-retreat-villa" class="inline-flex items-center rounded-full border border-gold px-6 py-2 text-xs uppercase tracking-luxe text-charcoal transition hover:bg-gold hover:text-pearl">Select & Book</a>
+        </article>
+        <article class="lux-card reveal group">
+          <figure class="mb-5 h-60 overflow-hidden rounded-xl"><img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80" alt="Royal presidential pool villa" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" /></figure>
+          <h3 class="font-serif text-2xl mb-2">Royal Presidential Pool Villa</h3>
+          <p class="text-softgray mb-4">The pinnacle villa experience with ultra-spacious interiors, privacy, and bespoke luxury service.</p>
+          <div class="text-sm text-softgray space-y-1 mb-3"><p>Max Occupancy: 6 Adults</p><p>Size: 220 m2</p><p class="text-gold">From $3,400 / night</p></div>
+          <div class="flex flex-wrap gap-2 mb-5 text-[11px]"><span class="rounded-full border border-sand px-3 py-1">&#10003; Signature Pool</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Grand Lounge</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Dedicated Butler</span></div>
+          <a href="booking.html?room=royal-presidential-pool-villa" class="inline-flex items-center rounded-full border border-gold px-6 py-2 text-xs uppercase tracking-luxe text-charcoal transition hover:bg-gold hover:text-pearl">Select & Book</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="category-ocean" class="mx-auto max-w-7xl px-6 mt-16 filter-section" data-category="ocean">
+      <div class="mb-8 reveal"><p class="uppercase tracking-[0.22em] text-xs text-softgray mb-3">Ocean View Suites</p><h2 class="font-serif text-4xl">Panoramic Ocean Suites</h2></div>
+      <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
+        <article class="lux-card reveal group"><figure class="mb-5 h-60 overflow-hidden rounded-xl"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80" alt="Deluxe ocean suite" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" /></figure><h3 class="font-serif text-2xl mb-2">Deluxe Ocean Suite</h3><p class="text-softgray mb-4">Elegant coastal suite with soft natural textures and uninterrupted sea-facing serenity.</p><div class="text-sm text-softgray space-y-1 mb-3"><p>Max Occupancy: 2 Adults</p><p>Size: 68 m2</p><p class="text-gold">From $920 / night</p></div><div class="flex flex-wrap gap-2 mb-5 text-[11px]"><span class="rounded-full border border-sand px-3 py-1">&#10003; Private Balcony</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Sea Views</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Elegant Interior</span></div><a href="booking.html?room=deluxe-ocean-suite" class="inline-flex items-center rounded-full border border-gold px-6 py-2 text-xs uppercase tracking-luxe text-charcoal transition hover:bg-gold hover:text-pearl">Select & Book</a></article>
+        <article class="lux-card reveal group"><figure class="mb-5 h-60 overflow-hidden rounded-xl"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80" alt="Panoramic ocean suite" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" /></figure><h3 class="font-serif text-2xl mb-2">Panoramic Ocean Suite</h3><p class="text-softgray mb-4">Floor-to-ceiling windows frame endless water horizons with a calm, contemporary luxury ambiance.</p><div class="text-sm text-softgray space-y-1 mb-3"><p>Max Occupancy: 2 Adults</p><p>Size: 82 m2</p><p class="text-gold">From $1,150 / night</p></div><div class="flex flex-wrap gap-2 mb-5 text-[11px]"><span class="rounded-full border border-sand px-3 py-1">&#10003; Floor-to-Ceiling Windows</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Private Balcony</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Sunset Views</span></div><a href="booking.html?room=panoramic-ocean-suite" class="inline-flex items-center rounded-full border border-gold px-6 py-2 text-xs uppercase tracking-luxe text-charcoal transition hover:bg-gold hover:text-pearl">Select & Book</a></article>
+        <article class="lux-card reveal group"><figure class="mb-5 h-60 overflow-hidden rounded-xl"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80" alt="Honeymoon ocean suite" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" /></figure><h3 class="font-serif text-2xl mb-2">Honeymoon Ocean Suite</h3><p class="text-softgray mb-4">Romantic suite curated for intimate getaways, candlelit evenings, and golden-hour ocean views.</p><div class="text-sm text-softgray space-y-1 mb-3"><p>Max Occupancy: 2 Adults</p><p>Size: 76 m2</p><p class="text-gold">From $1,240 / night</p></div><div class="flex flex-wrap gap-2 mb-5 text-[11px]"><span class="rounded-full border border-sand px-3 py-1">&#10003; Romantic Ambience</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Sunset Balcony</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Elegant Decor</span></div><a href="booking.html?room=honeymoon-ocean-suite" class="inline-flex items-center rounded-full border border-gold px-6 py-2 text-xs uppercase tracking-luxe text-charcoal transition hover:bg-gold hover:text-pearl">Select & Book</a></article>
+        <article class="lux-card reveal group"><figure class="mb-5 h-60 overflow-hidden rounded-xl"><img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1200&q=80" alt="Signature sunset suite" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" /></figure><h3 class="font-serif text-2xl mb-2">Signature Sunset Suite</h3><p class="text-softgray mb-4">A refined suite crafted for glowing evening views and intimate resort tranquility.</p><div class="text-sm text-softgray space-y-1 mb-3"><p>Max Occupancy: 2 Adults</p><p>Size: 74 m2</p><p class="text-gold">From $1,080 / night</p></div><div class="flex flex-wrap gap-2 mb-5 text-[11px]"><span class="rounded-full border border-sand px-3 py-1">&#10003; Sunset Terrace</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Panoramic Window</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Romantic Setup</span></div><a href="booking.html?room=signature-sunset-suite" class="inline-flex items-center rounded-full border border-gold px-6 py-2 text-xs uppercase tracking-luxe text-charcoal transition hover:bg-gold hover:text-pearl">Select & Book</a></article>
+        <article class="lux-card reveal group"><figure class="mb-5 h-60 overflow-hidden rounded-xl"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80" alt="Grand horizon ocean suite" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" /></figure><h3 class="font-serif text-2xl mb-2">Grand Horizon Ocean Suite</h3><p class="text-softgray mb-4">An elevated suite with dramatic horizon lines, airy luxury interiors, and immersive sea views.</p><div class="text-sm text-softgray space-y-1 mb-3"><p>Max Occupancy: 3 Adults</p><p>Size: 96 m2</p><p class="text-gold">From $1,420 / night</p></div><div class="flex flex-wrap gap-2 mb-5 text-[11px]"><span class="rounded-full border border-sand px-3 py-1">&#10003; Horizon View</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Private Balcony</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Premium Lounge</span></div><a href="booking.html?room=grand-horizon-ocean-suite" class="inline-flex items-center rounded-full border border-gold px-6 py-2 text-xs uppercase tracking-luxe text-charcoal transition hover:bg-gold hover:text-pearl">Select & Book</a></article>
+      </div>
+    </section>
+
+    <section id="category-garden" class="mx-auto max-w-7xl px-6 mt-16 filter-section" data-category="garden">
+      <div class="mb-8 reveal"><p class="uppercase tracking-[0.22em] text-xs text-softgray mb-3">Garden Residences</p><h2 class="font-serif text-4xl">Nature-Framed Residences</h2></div>
+      <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
+        <article class="lux-card reveal group"><figure class="mb-5 h-60 overflow-hidden rounded-xl"><img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1200&q=80" alt="Garden terrace suite" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" /></figure><h3 class="font-serif text-2xl mb-2">Garden Terrace Suite</h3><p class="text-softgray mb-4">A peaceful suite opening to lush private garden views and quiet outdoor seating areas.</p><div class="text-sm text-softgray space-y-1 mb-3"><p>Max Occupancy: 2 Adults</p><p>Size: 64 m2</p><p class="text-gold">From $740 / night</p></div><div class="flex flex-wrap gap-2 mb-5 text-[11px]"><span class="rounded-full border border-sand px-3 py-1">&#10003; Private Garden View</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Outdoor Seating</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Serene Layout</span></div><a href="booking.html?room=garden-terrace-suite" class="inline-flex items-center rounded-full border border-gold px-6 py-2 text-xs uppercase tracking-luxe text-charcoal transition hover:bg-gold hover:text-pearl">Select & Book</a></article>
+        <article class="lux-card reveal group"><figure class="mb-5 h-60 overflow-hidden rounded-xl"><img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=1200&q=80" alt="Tropical garden villa" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" /></figure><h3 class="font-serif text-2xl mb-2">Tropical Garden Villa</h3><p class="text-softgray mb-4">Nature-inspired villa embraced by tropical greenery and open-air tranquil living zones.</p><div class="text-sm text-softgray space-y-1 mb-3"><p>Max Occupancy: 3 Adults</p><p>Size: 92 m2</p><p class="text-gold">From $860 / night</p></div><div class="flex flex-wrap gap-2 mb-5 text-[11px]"><span class="rounded-full border border-sand px-3 py-1">&#10003; Tropical Garden</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Outdoor Lounge</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Organic Interior</span></div><a href="booking.html?room=tropical-garden-villa" class="inline-flex items-center rounded-full border border-gold px-6 py-2 text-xs uppercase tracking-luxe text-charcoal transition hover:bg-gold hover:text-pearl">Select & Book</a></article>
+        <article class="lux-card reveal group"><figure class="mb-5 h-60 overflow-hidden rounded-xl"><img src="https://images.unsplash.com/photo-1616137466211-f939a420be84?auto=format&fit=crop&w=1200&q=80" alt="Family garden residence" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" /></figure><h3 class="font-serif text-2xl mb-2">Family Garden Residence</h3><p class="text-softgray mb-4">A spacious family residence designed for comfort, calm routines, and restorative green surroundings.</p><div class="text-sm text-softgray space-y-1 mb-3"><p>Max Occupancy: 4 Adults</p><p>Size: 118 m2</p><p class="text-gold">From $1,020 / night</p></div><div class="flex flex-wrap gap-2 mb-5 text-[11px]"><span class="rounded-full border border-sand px-3 py-1">&#10003; Lush Garden Views</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Family Layout</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Nature-Inspired Design</span></div><a href="booking.html?room=family-garden-residence" class="inline-flex items-center rounded-full border border-gold px-6 py-2 text-xs uppercase tracking-luxe text-charcoal transition hover:bg-gold hover:text-pearl">Select & Book</a></article>
+        <article class="lux-card reveal group"><figure class="mb-5 h-60 overflow-hidden rounded-xl"><img src="https://images.unsplash.com/photo-1464207687429-7505649dae38?auto=format&fit=crop&w=1200&q=80" alt="Botanical courtyard residence" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" /></figure><h3 class="font-serif text-2xl mb-2">Botanical Courtyard Residence</h3><p class="text-softgray mb-4">A lush courtyard-centered stay blending privacy, greenery, and quiet outdoor living.</p><div class="text-sm text-softgray space-y-1 mb-3"><p>Max Occupancy: 2 Adults</p><p>Size: 78 m2</p><p class="text-gold">From $890 / night</p></div><div class="flex flex-wrap gap-2 mb-5 text-[11px]"><span class="rounded-full border border-sand px-3 py-1">&#10003; Courtyard Garden</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Outdoor Seating</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Nature Calm</span></div><a href="booking.html?room=botanical-courtyard-residence" class="inline-flex items-center rounded-full border border-gold px-6 py-2 text-xs uppercase tracking-luxe text-charcoal transition hover:bg-gold hover:text-pearl">Select & Book</a></article>
+        <article class="lux-card reveal group"><figure class="mb-5 h-60 overflow-hidden rounded-xl"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1200&q=80" alt="Signature family garden villa" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" /></figure><h3 class="font-serif text-2xl mb-2">Signature Family Garden Villa</h3><p class="text-softgray mb-4">A premium family-focused garden villa balancing spacious comfort and elegant nature-inspired design.</p><div class="text-sm text-softgray space-y-1 mb-3"><p>Max Occupancy: 5 Adults</p><p>Size: 132 m2</p><p class="text-gold">From $1,280 / night</p></div><div class="flex flex-wrap gap-2 mb-5 text-[11px]"><span class="rounded-full border border-sand px-3 py-1">&#10003; Garden Terrace</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Family Spaces</span><span class="rounded-full border border-sand px-3 py-1">&#10003; Signature Interior</span></div><a href="booking.html?room=signature-family-garden-villa" class="inline-flex items-center rounded-full border border-gold px-6 py-2 text-xs uppercase tracking-luxe text-charcoal transition hover:bg-gold hover:text-pearl">Select & Book</a></article>
+      </div>
+
+      <div class="mt-12 text-center reveal">
+        <div class="inline-flex flex-col sm:flex-row items-center gap-3 rounded-full border border-sand/80 bg-pearl/70 px-6 py-3 text-xs uppercase tracking-luxe text-softgray">
+          <p>Best Rate Guaranteed</p>
+          <p>Free Cancellation Available</p>
+          <p>Private & Secure Booking</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-sand/70 py-8 bg-cream/70">
+    <div class="mx-auto max-w-7xl px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-softgray">
+      <p>Aurelia Resort, Big Sur Coast, California</p>
+      <p>+1 (831) 555-0148 | concierge@aureliaresort.com</p>
+      <p>&copy; 2026 Aurelia Resort</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

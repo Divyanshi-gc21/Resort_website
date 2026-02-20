@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Aurelia | Story, Design & Hospitality</title>
+  <meta name="description" content="Discover the resort story, sustainability values, architecture, and hospitality philosophy of Aurelia Resort." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F7F4EE',
+            cream: '#FAF8F2',
+            pearl: '#FFFFFF',
+            stone: '#E7E3DA',
+            gold: '#C6A75E',
+            sand: '#D6CFC4',
+            sage: '#DDE3DA',
+            charcoal: '#2B2B2B',
+            softgray: '#6E6A63'
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Inter', 'sans-serif']
+          },
+          letterSpacing: {
+            luxe: '0.08em'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-ivory text-charcoal font-sans">
+  <div id="loader" class="fixed inset-0 z-[100] grid place-items-center bg-cream">
+    <div class="text-center">
+      <p class="font-serif text-3xl tracking-[0.28em] uppercase text-gold">Aurelia</p>
+      <div class="mt-5 h-px w-28 bg-sand/70 overflow-hidden mx-auto">
+        <span class="block h-full w-1/2 bg-gold animate-pulse"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-transition" class="fixed inset-0 z-[95] pointer-events-none bg-gradient-to-b from-cream to-stone opacity-0"></div>
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] z-[90] bg-gold w-0"></div>
+  <div id="dust-layer" class="pointer-events-none fixed inset-0 z-[5]"></div>
+
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <nav class="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="font-serif text-2xl tracking-[0.2em] text-charcoal">AURELIA</a>
+      <button id="menu-toggle" class="md:hidden text-softgray" aria-label="Open Menu">Menu</button>
+      <ul id="menu" class="hidden md:flex items-center gap-8 text-sm tracking-luxe uppercase text-softgray">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="accommodations.html">Accommodations</a></li>
+        <li><a class="nav-link active-link" href="about.html">About</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div id="mobile-menu" class="md:hidden hidden px-6 pb-5 bg-cream/90 backdrop-blur-xl border-b border-sand/60">
+      <a class="mobile-link block py-3 uppercase tracking-luxe text-softgray" href="index.html">Home</a>
+      <a class="mobile-link block py-3 uppercase tracking-luxe text-softgray" href="accommodations.html">Accommodations</a>
+      <a class="mobile-link block py-3 uppercase tracking-luxe text-softgray" href="about.html">About</a>
+      <a class="mobile-link block py-3 uppercase tracking-luxe text-softgray" href="contact.html">Contact</a>
+    </div>
+  </header>
+
+  <main class="pt-28">
+    <section class="relative py-20 overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(198,167,94,0.14),transparent_42%)]"></div>
+      <div class="mx-auto max-w-7xl px-6 relative z-10">
+        <p class="uppercase tracking-[0.24em] text-softgray text-xs mb-6 reveal">Resort Story</p>
+        <h1 class="font-serif text-5xl sm:text-6xl max-w-4xl leading-[1.02] reveal">Born From A Vision of Sunlight, Sea, and Quiet Luxury</h1>
+        <p class="text-softgray max-w-2xl mt-8 reveal">Founded to reflect Mediterranean calm and Santorini purity, Aurelia transforms natural beauty into a restorative retreat where design and emotion move in harmony.</p>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-6 py-10 sm:py-16 space-y-16">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <figure class="h-[380px] rounded-2xl overflow-hidden reveal shadow-soft">
+          <img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=1400&q=80" class="h-full w-full object-cover parallax-image" alt="Mediterranean clifftop coast" />
+        </figure>
+        <article class="space-y-4 reveal">
+          <h2 class="font-serif text-4xl">Founding Inspiration</h2>
+          <p class="text-softgray">Aurelia was envisioned as a sanctuary of emotional clarity, where architecture opens to the sky and every room frames natural light as a living element.</p>
+          <p class="text-softgray">The resort narrative centers on stillness, sensory detail, and graceful hospitality that feels profoundly personal.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="relative py-20 bg-cream/80 overflow-hidden">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+          <div class="space-y-5 reveal">
+            <p class="uppercase tracking-[0.24em] text-xs text-softgray">Sustainability & Nature</p>
+            <h2 class="font-serif text-4xl sm:text-5xl">Eco-Conscious By Design</h2>
+            <p class="text-softgray">We prioritize local stone and reclaimed wood, passive cooling, water-sensitive landscaping, and regenerative garden systems throughout the estate.</p>
+            <p class="text-softgray">Native planting, organic produce, and coastal conservation partnerships shape a luxury experience that protects the surrounding environment.</p>
+          </div>
+          <div class="glass-panel p-8 sm:p-10 reveal">
+            <h3 class="font-serif text-2xl mb-4">Nature Commitments</h3>
+            <ul class="space-y-3 text-softgray">
+              <li>Rainwater capture and smart irrigation</li>
+              <li>Organic gardens for kitchen and spa rituals</li>
+              <li>Locally sourced low-impact materials</li>
+              <li>Habitat restoration and shoreline care</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-6 py-20 space-y-16">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <article class="space-y-4 reveal md:order-1 order-2">
+          <h2 class="font-serif text-4xl">Architecture & Design</h2>
+          <p class="text-softgray">White mineral textures, hand-finished stone, and natural wood define our architecture. Interiors dissolve into terraces through expansive openings and layered courtyards.</p>
+          <p class="text-softgray">The design language draws from Mediterranean villages and modern retreats, balancing clean geometry with organic tactility.</p>
+        </article>
+        <figure class="h-[380px] rounded-2xl overflow-hidden reveal md:order-2 order-1 shadow-soft">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=80" class="h-full w-full object-cover parallax-image" alt="Natural stone and wood interior" />
+        </figure>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <figure class="h-[380px] rounded-2xl overflow-hidden reveal shadow-soft">
+          <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1400&q=80" class="h-full w-full object-cover" alt="Luxury hospitality team" />
+        </figure>
+        <article class="space-y-4 reveal">
+          <p class="uppercase tracking-[0.24em] text-xs text-softgray">Meet The Team</p>
+          <h2 class="font-serif text-4xl">Hospitality Philosophy</h2>
+          <p class="text-softgray">Our team is trained to deliver calm, intuitive service with precise attention to detail. Every interaction is warm, composed, and intentionally unobtrusive.</p>
+          <p class="text-softgray">From concierge planning to wellness guidance, we shape stays around individual rhythm and preference.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="relative h-[58vh] min-h-[360px] overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=2200&q=80" class="h-full w-full object-cover parallax-image" alt="Peaceful panoramic coastline" />
+      <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(247,244,238,0.25),rgba(247,244,238,0.72))]"></div>
+      <div class="absolute inset-0 grid place-items-center px-6 text-center">
+        <div class="max-w-2xl reveal">
+          <p class="uppercase tracking-[0.24em] text-xs text-softgray mb-4">Scenic Visual</p>
+          <h2 class="font-serif text-4xl sm:text-5xl">A Full-Width Horizon for Stillness</h2>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <footer class="border-t border-sand/70 py-8 bg-cream/70">
+    <div class="mx-auto max-w-7xl px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-softgray">
+      <p>Aurelia Resort, Big Sur Coast, California</p>
+      <p>+1 (831) 555-0148 | concierge@aureliaresort.com</p>
+      <p>&copy; 2026 Aurelia Resort</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+

@@ -1,0 +1,164 @@
+:root {
+  --ivory: #f7f4ee;
+  --cream: #faf8f2;
+  --pearl: #ffffff;
+  --stone: #e7e3da;
+  --gold: #c6a75e;
+  --sand: #d6cfc4;
+  --sage: #dde3da;
+  --charcoal: #2b2b2b;
+  --softgray: #6e6a63;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+body {
+  background: radial-gradient(circle at 12% -5%, rgba(214, 207, 196, 0.35), transparent 35%),
+    radial-gradient(circle at 88% 10%, rgba(221, 227, 218, 0.35), transparent 34%),
+    linear-gradient(180deg, var(--ivory) 0%, var(--cream) 60%, #f3efe6 100%);
+}
+
+#site-header.header-scrolled {
+  background: rgba(250, 248, 242, 0.78);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(214, 207, 196, 0.7);
+}
+
+.nav-link,
+.mobile-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover,
+.active-link,
+.mobile-link:hover {
+  color: var(--charcoal);
+}
+
+.nav-link:hover::after,
+.active-link::after {
+  width: 100%;
+}
+
+.scroll-indicator::before {
+  content: "";
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  width: 1px;
+  height: 24px;
+  background: linear-gradient(var(--gold), transparent);
+  transform: translateX(-50%);
+  animation: scrollGlow 2s infinite ease-in-out;
+}
+
+@keyframes scrollGlow {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(5px);
+  }
+}
+
+.lux-card,
+.glass-panel {
+  border: 1px solid rgba(214, 207, 196, 0.72);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(250, 248, 242, 0.62));
+  backdrop-filter: blur(13px);
+  border-radius: 1rem;
+  padding: 1.75rem;
+  box-shadow: 0 16px 44px rgba(43, 43, 43, 0.08);
+}
+
+.lux-card {
+  transition: transform 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+.lux-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(198, 167, 94, 0.64);
+  box-shadow: 0 20px 52px rgba(43, 43, 43, 0.12), 0 0 20px rgba(198, 167, 94, 0.12);
+}
+
+.lux-input {
+  width: 100%;
+  border: 1px solid rgba(214, 207, 196, 0.88);
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 0.8rem;
+  padding: 0.8rem 0.95rem;
+  color: var(--charcoal);
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lux-input::placeholder {
+  color: var(--softgray);
+}
+
+.lux-input:focus {
+  border-color: rgba(198, 167, 94, 0.72);
+  box-shadow: 0 0 0 3px rgba(198, 167, 94, 0.16);
+}
+
+.social-pill {
+  border: 1px solid rgba(214, 207, 196, 0.92);
+  border-radius: 999px;
+  padding: 0.5rem 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.social-pill:hover {
+  border-color: rgba(198, 167, 94, 0.75);
+  color: var(--charcoal);
+  transform: translateY(-3px);
+}
+
+#dust-layer {
+  opacity: 0.28;
+}
+
+.dust-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(214, 207, 196, 0.74) 0%, rgba(214, 207, 196, 0) 75%);
+  animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+  from {
+    transform: translateY(0) translateX(0);
+  }
+  to {
+    transform: translateY(-120px) translateX(25px);
+  }
+}
+
+@media (max-width: 768px) {
+  .lux-card,
+  .glass-panel {
+    padding: 1.2rem;
+  }
+}
